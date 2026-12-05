@@ -3,26 +3,36 @@
 A concept dashboard for the Penn State Nittany AI Challenge that forecasts 911 EMS call volume
 by 6-hour block for the next three days, using the weather forecast, day of week, time of day and holidays.
 
+**Live app:** https://lebanon-ems-forecast.streamlit.app
+
 **This is a demo.** The model was trained on synthetic dispatch data, so the percentages show how the
 tool works, not real call volumes. Designed for planning conversations, not operational decisions.
 
 ## What's here
 
-| File | What it is |
+| Path | What it is |
 |---|---|
 | `app.py` | The Streamlit dashboard |
-| `county_model.json` | The trained model (regression coefficients and call-mix shares) |
-| `requirements.txt` | Python packages |
+| `county_model.json` | The trained model the dashboard uses (coefficients and call-mix shares) |
+| `requirements.txt` | Packages for the dashboard |
+| `notebooks/01_prepare_data.ipynb` | Cleans the dispatch data, counts calls per 6-hour block, attaches weather |
+| `notebooks/02_train_model.ipynb` | Trains and tests the model, saves `models/county_model.json` |
+| `data/` | Where the dispatch spreadsheet goes (not stored on GitHub) |
 
-## Run it locally
+## Run the dashboard
 
 ```
-pip install -r requirements.txt
-streamlit run app.py
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
 ```
 
-Internet is needed for the weather forecast (Open-Meteo) and, the first time, the municipality
-boundaries (U.S. Census TIGERweb). Both are cached in `data/` after that.
+## Rebuild the model from data
+
+1. Put the dispatch spreadsheet in `data/` as `synthetic_dispatches_3_months.xlsx`.
+2. `py -m pip install jupyterlab pandas openpyxl requests statsmodels scikit-learn scipy`
+3. `py -m jupyterlab`, then run `notebooks/01_prepare_data.ipynb` and `notebooks/02_train_model.ipynb` (Run → Run All Cells).
+4. Notebook 02 saves `models/county_model.json`. To update the live app, upload that file to the **top level** of this repo,
+   replacing `county_model.json`.
 
 ## How the forecast works
 
@@ -32,4 +42,4 @@ boundaries (U.S. Census TIGERweb). Both are cached in `data/` after that.
    calls in an hour, at least one call per municipality) come from splitting that expected count
    by historical shares.
 
-Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Boundaries from the U.S. Census Bureau TIGERweb.
