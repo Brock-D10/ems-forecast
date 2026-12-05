@@ -1,0 +1,12 @@
+# Call data stays private: never commit dispatch records
+data/*.xlsx
+data/*.csv
+data/processed/
+data/*.geojson
+
+# Local model files (the app uses county_model.json at the top level)
+models/
+
+# Python and Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
