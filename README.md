@@ -1,5 +1,8 @@
 # EMS Forecast · Lebanon County, PA
 
+Bogdan Dribnokhod - Team Lead
+Brock DeJesus - Tech Lead
+
 A concept dashboard for the Penn State Nittany AI Challenge that forecasts 911 EMS call volume
 by 6-hour block for the next three days, using the weather forecast, day of week, time of day and holidays.
 
