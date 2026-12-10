@@ -1,6 +1,7 @@
 # EMS Forecast · Lebanon County, PA
 
 Bogdan Dribnokhod - Team Lead
+
 Brock DeJesus - Tech Lead
 
 A concept dashboard for the Penn State Nittany AI Challenge that forecasts 911 EMS call volume
